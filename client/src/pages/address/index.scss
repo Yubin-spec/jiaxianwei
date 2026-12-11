@@ -1,0 +1,117 @@
+.page-address {
+  padding-bottom: 40px;
+}
+
+.addr-actions {
+  display: flex;
+  gap: 16px;
+  margin: 24px;
+}
+
+.addr-actions__btn {
+  flex: 1;
+}
+
+.block-title {
+  display: block;
+  font-size: 30px;
+  font-weight: bold;
+  color: #2c2c2c;
+  margin-bottom: 20px;
+}
+
+.input {
+  display: block;
+  height: 84px;
+  padding: 0 20px;
+  margin-bottom: 16px;
+  background: #f7f2ec;
+  border-radius: 12px;
+  font-size: 28px;
+}
+
+.input-row {
+  display: flex;
+  gap: 12px;
+}
+
+.input--flex {
+  flex: 1;
+}
+
+.addr-item {
+  &__top {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  &__name {
+    font-size: 30px;
+    font-weight: bold;
+    color: #2c2c2c;
+  }
+
+  &__phone {
+    font-size: 26px;
+    color: #666666;
+    margin-left: 16px;
+  }
+
+  &__tag {
+    margin-left: 16px;
+    font-size: 20px;
+    padding: 2px 10px;
+    border-radius: 8px;
+    background: #fdeae1;
+    color: #f04a23;
+  }
+
+  &__detail {
+    display: block;
+    font-size: 26px;
+    color: #555555;
+    line-height: 1.5;
+  }
+
+  &__ops {
+    display: flex;
+    justify-content: flex-end;
+    gap: 24px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #f0ebe5;
+  }
+
+  &__op {
+    font-size: 24px;
+    color: #f04a23;
+
+    &--danger {
+      color: #c0392b;
+    }
+  }
+}
+
+.empty {
+  padding: 100px 0;
+  text-align: center;
+  color: #8c8c8c;
+
+  &__icon {
+    display: block;
+    font-size: 80px;
+  }
+
+  &__text {
+    display: block;
+    font-size: 30px;
+    margin-top: 20px;
+  }
+
+  &__hint {
+    display: block;
+    font-size: 24px;
+    margin-top: 8px;
+  }
+}

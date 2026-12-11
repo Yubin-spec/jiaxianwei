@@ -1,0 +1,92 @@
+/* 全局样式与主题色 —— 家乡味 · 暖橙红 */
+page {
+  --primary: #f04a23;
+  --primary-deep: #d9360d;
+  --primary-light: #ff7a45;
+  --accent: #f5a623;
+  --success: #3e9b4f;
+  --cold: #2e7fb8;
+  --bg: #f7f3ed;
+  --text: #2b2018;
+  --text-secondary: #9c8f83;
+  --text-weak: #c6bbae;
+  --card: #ffffff;
+  --divider: #f1e9de;
+  --shadow: 0 6px 24px rgba(190, 100, 40, 0.08);
+  background: #f7f3ed;
+  color: #2b2018;
+  font-size: 28px;
+}
+
+view,
+text,
+image,
+button,
+input,
+textarea,
+scroll-view {
+  box-sizing: border-box;
+}
+
+/* 通用主按钮 */
+.btn-primary {
+  background: linear-gradient(135deg, #ff7a45, #f04a23);
+  color: #ffffff;
+  border-radius: 48px;
+  font-size: 30px;
+  text-align: center;
+  padding: 22px 0;
+  font-weight: bold;
+  box-shadow: 0 8px 20px rgba(240, 74, 35, 0.28);
+}
+
+.btn-primary:active {
+  opacity: 0.85;
+}
+
+/* 通用描边按钮 */
+.btn-outline {
+  background: #ffffff;
+  color: #f04a23;
+  border: 2px solid #f6d3c5;
+  border-radius: 48px;
+  font-size: 28px;
+  text-align: center;
+  padding: 18px 0;
+}
+
+/* 通用标签 */
+.tag {
+  display: inline-block;
+  font-size: 20px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: #fdeae1;
+  color: #f04a23;
+  margin-right: 8px;
+}
+
+.tag--cold {
+  background: #e6f1f9;
+  color: #2e7fb8;
+}
+
+.tag--cert {
+  background: #fff4df;
+  color: #e09400;
+}
+
+/* 通用区块卡片 */
+.card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 28px;
+  margin: 20px 24px;
+  box-shadow: 0 4px 20px rgba(190, 100, 40, 0.05);
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: bold;
+  color: #2b2018;
+}

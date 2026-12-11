@@ -1,0 +1,157 @@
+.page-cart {
+  padding-bottom: 140px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  margin: 20px 24px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+
+  &__check {
+    margin-right: 16px;
+    font-size: 40px;
+  }
+
+  &__img {
+    width: 140px;
+    height: 140px;
+    border-radius: 12px;
+    background: #f0ebe5;
+
+    &--empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  &__emoji {
+    font-size: 64px;
+  }
+
+  &__info {
+    flex: 1;
+    margin-left: 20px;
+  }
+
+  &__name {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+    color: #2c2c2c;
+  }
+
+  &__price {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+    color: #f04a23;
+    margin-top: 8px;
+  }
+
+  &__qty {
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  &__remove {
+    font-size: 24px;
+    color: #c0392b;
+    margin-left: 12px;
+  }
+}
+
+.qty-btn {
+  width: 48px;
+  height: 48px;
+  line-height: 44px;
+  text-align: center;
+  background: #f7f2ec;
+  border-radius: 8px;
+  font-size: 32px;
+  color: #555555;
+}
+
+.qty-num {
+  min-width: 48px;
+  text-align: center;
+  font-size: 28px;
+  margin: 0 12px;
+}
+
+.cart-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  background: #fff;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+
+  &__all {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 26px;
+    color: #555555;
+  }
+
+  &__total {
+    flex: 1;
+    text-align: right;
+    margin-right: 16px;
+  }
+
+  &__amount {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: #f04a23;
+  }
+
+  &__freight {
+    display: block;
+    font-size: 20px;
+    color: #999999;
+  }
+
+  &__btn {
+    width: 220px;
+    padding: 20px 0;
+  }
+}
+
+.empty {
+  padding: 140px 40px;
+  text-align: center;
+  color: #8c8c8c;
+
+  &__icon {
+    display: block;
+    font-size: 100px;
+  }
+
+  &__text {
+    display: block;
+    font-size: 32px;
+    margin-top: 24px;
+  }
+
+  &__hint {
+    display: block;
+    font-size: 24px;
+    margin-top: 8px;
+  }
+
+  &__btn {
+    width: 280px;
+    margin: 40px auto 0;
+  }
+}

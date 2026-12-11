@@ -1,0 +1,70 @@
+.page-region {
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+.region-hero {
+  margin: 24px;
+  padding: 40px 32px;
+  background: linear-gradient(135deg, #ff7a45, #f04a23);
+  border-radius: 24px;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(240, 74, 35, 0.28);
+
+  &__emoji {
+    display: block;
+    font-size: 80px;
+  }
+
+  &__name {
+    display: block;
+    font-size: 40px;
+    font-weight: bold;
+    margin-top: 16px;
+  }
+
+  &__set {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 32px;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 100px;
+    font-size: 24px;
+  }
+}
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.product-grid .product-card {
+  width: 48.5%;
+  margin-bottom: 20px;
+}
+
+.empty {
+  padding: 80px 0;
+  text-align: center;
+  color: var(--text-secondary);
+
+  &__icon {
+    display: block;
+    font-size: 80px;
+  }
+
+  &__text {
+    display: block;
+    font-size: 30px;
+    margin-top: 20px;
+  }
+
+  &__hint {
+    display: block;
+    font-size: 24px;
+    margin-top: 8px;
+  }
+}

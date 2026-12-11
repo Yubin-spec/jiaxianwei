@@ -1,0 +1,88 @@
+.page-profile {
+  padding-bottom: 40px;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  margin: 24px;
+  padding: 40px 32px;
+  background: linear-gradient(135deg, #c0392b, #e74c3c);
+  border-radius: 20px;
+  color: #ffffff;
+
+  &__avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+  }
+
+  &__info {
+    margin-left: 24px;
+  }
+
+  &__name {
+    display: block;
+    font-size: 36px;
+    font-weight: bold;
+  }
+
+  &__role {
+    display: block;
+    font-size: 24px;
+    margin-top: 8px;
+    opacity: 0.9;
+  }
+}
+
+.menu {
+  padding: 8px 24px;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 0;
+  border-bottom: 1px solid #f0ebe5;
+  font-size: 30px;
+  color: #2c2c2c;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.menu-arrow {
+  color: #c0c0c0;
+  font-size: 32px;
+}
+
+.menu-status {
+  font-size: 24px;
+  color: #e67e22;
+}
+
+.story {
+  margin-top: 24px;
+}
+
+.story__title {
+  display: block;
+  font-size: 30px;
+  font-weight: bold;
+  color: #2c2c2c;
+  margin-bottom: 16px;
+}
+
+.story__text {
+  display: block;
+  font-size: 26px;
+  color: #666666;
+  line-height: 1.7;
+}

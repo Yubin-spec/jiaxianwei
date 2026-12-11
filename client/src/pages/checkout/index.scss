@@ -1,0 +1,191 @@
+.page-checkout {
+  padding-bottom: 140px;
+}
+
+.loading {
+  padding: 120px 0;
+  text-align: center;
+  color: #8c8c8c;
+}
+
+.block-title {
+  display: block;
+  font-size: 30px;
+  font-weight: bold;
+  color: #2c2c2c;
+  margin-bottom: 20px;
+}
+
+.input {
+  display: block;
+  height: 84px;
+  padding: 0 20px;
+  margin-bottom: 16px;
+  background: #f7f2ec;
+  border-radius: 12px;
+  font-size: 28px;
+}
+
+.input-row {
+  display: flex;
+  gap: 12px;
+}
+
+.input--flex {
+  flex: 1;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.item-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  background: #f0ebe5;
+}
+
+.item-img--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-emoji {
+  font-size: 56px;
+}
+
+.item-info {
+  flex: 1;
+  margin-left: 20px;
+}
+
+.item-name {
+  display: block;
+  font-size: 28px;
+  color: #2c2c2c;
+}
+
+.item-qty {
+  display: block;
+  font-size: 24px;
+  color: #8c8c8c;
+  margin-top: 8px;
+}
+
+.item-price {
+  font-size: 28px;
+  font-weight: bold;
+  color: #c0392b;
+}
+
+.fee-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  font-size: 26px;
+  color: #555555;
+}
+
+.fee-row--total {
+  border-top: 1px solid #f0ebe5;
+  margin-top: 8px;
+  padding-top: 20px;
+}
+
+.total {
+  font-size: 32px;
+  font-weight: bold;
+  color: #c0392b;
+}
+
+.textarea {
+  width: 100%;
+  height: 140px;
+  padding: 20px;
+  background: #f7f2ec;
+  border-radius: 12px;
+  font-size: 28px;
+}
+
+.addr-card {
+  display: flex;
+  align-items: center;
+
+  &__info {
+    flex: 1;
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  &__name {
+    font-size: 30px;
+    font-weight: bold;
+    color: #2c2c2c;
+  }
+
+  &__phone {
+    font-size: 26px;
+    color: #666666;
+    margin-left: 16px;
+  }
+
+  &__detail {
+    display: block;
+    font-size: 26px;
+    color: #555555;
+    line-height: 1.5;
+  }
+
+  &__arrow {
+    font-size: 40px;
+    color: #c0c0c0;
+    margin-left: 16px;
+  }
+}
+
+.addr-empty {
+  &__btn {
+    margin-bottom: 16px;
+  }
+}
+
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  background: #ffffff;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+
+  &__price {
+    flex: 1;
+  }
+
+  &__label {
+    display: block;
+    font-size: 22px;
+    color: #8c8c8c;
+  }
+
+  &__amount {
+    font-size: 36px;
+    font-weight: bold;
+    color: #c0392b;
+  }
+
+  &__btn {
+    width: 220px;
+    padding: 20px 0;
+  }
+}
