@@ -4,15 +4,15 @@
 更新时间: 2026-12-12
 适用范围: 本仓库所有小程序、后端、数据库、文档和部署相关改动
 
-初始化说明: 本规范首次引入时仓库只有 `main`。该次提交作为分支体系初始化例外，完成后立即创建 `develop` 和 `test`，后续严格执行本规范。
+初始化说明: 本规范首次引入时仓库只有 `main`。该次提交作为分支体系初始化例外，完成后立即创建 `develop` 和 `env-test`，后续严格执行本规范。
 
 ## 1. 核心原则
 
 - `main` 始终代表可发布版本。
 - `develop` 是日常集成分支。
-- `test` 是测试环境分支。
+- `env-test` 是测试环境分支。
 - 所有功能、修复和重构都通过临时分支和 Pull Request 进入长期分支。
-- 不允许直接向 `main`、`develop`、`test` 推送提交。
+- 不允许直接向 `main`、`develop`、`env-test` 推送提交。
 - 一次提交只解决一个问题。
 - 一次 PR 只包含一个可说明、可测试的目标。
 - 金额、权限、订单状态、支付、退款和数据库变更必须附带验证证据。
@@ -23,17 +23,17 @@
 
 | 分支 | 用途 | 代码来源 | 部署环境 | 合并目标 |
 | --- | --- | --- | --- | --- |
-| `main` | 生产稳定版本 | `release/*` 或 `hotfix/*` | 生产 | 无 |
-| `develop` | 日常集成分支 | `feature/*`、`fix/*`、`docs/*`、`refactor/*` | 开发 | `test` |
-| `test` | 测试和验收 | `develop` | 测试 | `release/*` |
+| `main` | 生产稳定版本 | `publish/*` 或 `fix/hotfix-*` | 生产 | 无 |
+| `develop` | 日常集成分支 | `feat/*`、`fix/*`、`docs/*`、`refactor/*` | 开发 | `env-test` |
+| `env-test` | 测试和验收 | `develop` | 测试 | `publish/*` |
 
 ### 2.1 `main`
 
-- 只接受来自 `release/*` 或 `hotfix/*` 的 PR。
+- 只接受来自 `publish/*` 或 `fix/hotfix-*` 的 PR。
 - 每个生产版本必须创建 `vX.Y.Z` 标签。
 - 禁止功能分支直接合并到 `main`。
 - 禁止在 `main` 上直接修改代码。
-- 生产故障时允许创建 `hotfix/*`，但仍然必须走 PR。
+- 生产故障时允许创建 `fix/hotfix-*`，但仍然必须走 PR。
 
 ### 2.2 `develop`
 
@@ -42,12 +42,12 @@
 - 合并前必须完成本地构建和对应测试。
 - 不稳定的实验代码不得进入 `develop`。
 
-### 2.3 `test`
+### 2.3 `env-test`
 
 - 只接受来自 `develop` 的 PR。
 - 该分支用于测试环境部署和验收。
-- 测试中发现的问题在功能分支或 `fix/*` 修复，先回 `develop`，再同步到 `test`。
-- 禁止在 `test` 上直接修改业务代码。
+- 测试中发现的问题在功能分支或 `fix/*` 修复，先回 `develop`，再同步到 `env-test`。
+- 禁止在 `env-test` 上直接修改业务代码。
 - 发布前必须完成商品编辑、下单、支付、发货和退款的主流程回归。
 
 ## 3. 临时分支命名
@@ -68,14 +68,13 @@
 
 | 类型 | 用途 | 基线分支 | 示例 |
 | --- | --- | --- | --- |
-| `feature/*` | 新功能 | `develop` | `feature/product-editor` |
+| `feat/*` | 新功能 | `develop` | `feat/product-editor` |
 | `fix/*` | 非紧急缺陷 | `develop` | `fix/order-status-guard` |
 | `refactor/*` | 不改变行为的重构 | `develop` | `refactor/product-service` |
-| `test/*` | 测试补充 | `develop` | `test/admin-product-api` |
 | `docs/*` | 文档 | `develop` | `docs/deployment-guide` |
 | `chore/*` | 构建、依赖和工具 | `develop` | `chore/ci-build-check` |
-| `release/*` | 发布准备 | `test` | `release/v0.2.0` |
-| `hotfix/*` | 生产紧急修复 | `main` | `hotfix/v0.2.1-payment-callback` |
+| `publish/*` | 上线准备 | `env-test` | `publish/v0.2.0` |
+| `fix/hotfix-*` | 生产紧急修复 | `main` | `fix/hotfix-v0.2.1-payment-callback` |
 
 命名要求:
 
@@ -140,13 +139,13 @@ docs: 补充开发协作规范
 
 ```mermaid
 flowchart LR
-  A[develop] --> B[feature/fix/docs branch]
+  A[develop] --> B[feat/fix/docs branch]
   B --> C[本地构建和测试]
   C --> D[Push and PR to develop]
   D --> E[develop]
-  E --> F[PR to test]
-  F --> G[test environment regression]
-  G --> H[release branch]
+  E --> F[PR to env-test]
+  F --> G[env-test regression]
+  G --> H[publish branch]
   H --> I[PR to main and tag]
 ```
 
@@ -156,7 +155,7 @@ flowchart LR
 git fetch --prune origin
 git switch develop
 git pull --ff-only origin develop
-git switch -c feature/product-editor
+git switch -c feat/product-editor
 ```
 
 要求:
@@ -240,12 +239,12 @@ PR 描述必须包含:
 
 ### 5.5 合并
 
-- `feature/* -> develop`: Squash Merge。
+- `feat/* -> develop`: Squash Merge。
 - `fix/* -> develop`: Squash Merge。
 - `docs/* -> develop`: Squash Merge。
-- `develop -> test`: Merge Commit，保留集成链路。
-- `release/* -> main`: Merge Commit，并创建版本标签。
-- `hotfix/* -> main`: Merge Commit，并创建补丁版本标签。
+- `develop -> env-test`: Merge Commit，保留集成链路。
+- `publish/* -> main`: Merge Commit，并创建版本标签。
+- `fix/hotfix-* -> main`: Merge Commit，并创建补丁版本标签。
 
 合并前要求:
 
@@ -267,11 +266,11 @@ PR 描述必须包含:
 
 ### 6.2 测试环境
 
-1. 从 `develop` 创建 PR 到 `test`。
+1. 从 `develop` 创建 PR 到 `env-test`。
 2. 合并后在测试环境部署。
 3. 执行主流程回归。
 4. 记录通过项和遗留问题。
-5. 未通过时回到 `develop` 修复，不允许在 `test` 分支直接修复。
+5. 未通过时回到 `develop` 修复，不允许在 `env-test` 分支直接修复。
 
 测试环境最低回归:
 
@@ -289,15 +288,15 @@ PR 描述必须包含:
 
 ```bash
 git fetch --prune origin
-git switch -c release/v0.2.0 origin/test
+git switch -c publish/v0.2.0 origin/env-test
 git push -u origin HEAD
 ```
 
-随后创建 `release/v0.2.0 -> main` 的 PR。
+随后创建 `publish/v0.2.0 -> main` 的 PR。
 
 发布前检查:
 
-- `test` 已完成验收。
+- `env-test` 已完成验收。
 - 数据库备份可用。
 - 环境变量和支付配置已核对。
 - 小程序构建产物已确认。
@@ -319,7 +318,7 @@ git push origin v0.2.0
 - `MINOR`: 向后兼容的新功能。
 - `PATCH`: 向后兼容的修复。
 
-发布完成后，将 `main` 同步回 `develop` 和 `test`，避免分支漂移。
+发布完成后，将 `main` 同步回 `develop` 和 `env-test`，避免分支漂移。
 
 ## 7. 紧急修复
 
@@ -329,16 +328,16 @@ git push origin v0.2.0
 git fetch --prune origin
 git switch main
 git pull --ff-only origin main
-git switch -c hotfix/v0.2.1-payment-callback
+git switch -c fix/hotfix-v0.2.1-payment-callback
 ```
 
 流程:
 
 1. 编写最小修复。
 2. 增加失败复现和修复验证。
-3. 创建 `hotfix/* -> main` PR。
+3. 创建 `fix/hotfix-* -> main` PR。
 4. 合并后立即发布补丁版本。
-5. 将 `main` 合并回 `develop` 和 `test`。
+5. 将 `main` 合并回 `develop` 和 `env-test`。
 
 紧急不等于跳过验证。无法自动化验证的步骤必须在 PR 中写明人工证据和执行者。
 
@@ -354,7 +353,7 @@ git switch -c hotfix/v0.2.1-payment-callback
 
 ## 9. 分支保护
 
-GitHub 上应为 `main`、`develop`、`test` 启用以下保护:
+GitHub 上应为 `main`、`develop`、`env-test` 启用以下保护:
 
 - 禁止直接 Push。
 - 必须通过 Pull Request。
@@ -362,28 +361,28 @@ GitHub 上应为 `main`、`develop`、`test` 启用以下保护:
 - 必需检查通过后才能合并。
 - 禁止强推。
 - 禁止删除长期分支。
-- `main` 只允许 `release/*` 和 `hotfix/*`。
-- `test` 只允许 `develop` 合并。
+- `main` 只允许 `publish/*` 和 `fix/hotfix-*`。
+- `env-test` 只允许 `develop` 合并。
 
 单人阶段不强制 Reviewer Approval。多人阶段要求至少一名 Approval 并解决全部会话。
 
 ## 10. 快速参考
 
 ```text
-长期分支: main / develop / test
-功能分支: feature/<short-description>
+长期分支: main / develop / env-test
+功能分支: feat/<short-description>
 修复分支: fix/<short-description>
-发布分支: release/vX.Y.Z
-热修分支: hotfix/vX.Y.Z-short-description
+上线分支: publish/vX.Y.Z
+热修分支: fix/hotfix-vX.Y.Z-short-description
 
 功能 -> develop
-develop -> test
-test -> release/vX.Y.Z
-release/vX.Y.Z -> main
+develop -> env-test
+env-test -> publish/vX.Y.Z
+publish/vX.Y.Z -> main
 main -> tag vX.Y.Z
 
 禁止直接推送长期分支
 禁止提交真实密钥
 禁止跳过构建和验证
-禁止在 test 上直接修代码
+禁止在 env-test 上直接修代码
 ```
